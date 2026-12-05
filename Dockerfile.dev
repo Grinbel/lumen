@@ -1,0 +1,7 @@
+# Development image for Lumen. Node.js runs only here, never on the host.
+# Node 26 "Lithium" is the Active LTS line on 2026-12-05; Debian 13 (trixie) slim.
+FROM node:26-trixie-slim
+
+WORKDIR /app
+
+EXPOSE 5173

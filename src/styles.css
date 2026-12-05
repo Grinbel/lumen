@@ -1,0 +1,308 @@
+/* Lumen: plain, flat, airy. Colours mirror src/theme.ts (provisional). */
+:root {
+  --bg: #f3f1ee;
+  --card: #ffffff;
+  --ink: #1f2328;
+  --muted: #8a8f98;
+  --line: #d9d6d1;
+  --blue: #3d6bf2;
+  --yellow: #f5c542;
+  --pink: #f25ca2;
+  --green: #2fb574;
+  --red: #e5604d;
+  --dark: #1e1f24;
+
+  --radius: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+/* ---------- Page ---------- */
+
+.app-root {
+  min-height: 100vh;
+  padding: 56px 24px 96px;
+}
+
+.app-header {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+}
+
+.app-brand {
+  margin: 0 0 24px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--blue);
+}
+
+.app-headline {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.app-lede {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.app-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .app-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Discreet disclaimer line at the bottom of the page. */
+.app-footer {
+  max-width: 1200px;
+  margin: 64px auto 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* The single WebGL canvas: fixed over the page, transparent, never catches the pointer. */
+.app-canvas {
+  z-index: 10;
+}
+
+/* ---------- Kit: ExerciseCard ---------- */
+
+.kit-card {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.2s;
+}
+
+.kit-card-correct {
+  border-color: var(--green);
+}
+
+.kit-card-wrong {
+  border-color: var(--red);
+}
+
+.kit-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.kit-card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.kit-card-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kit-tag {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.kit-card-prompt {
+  font-size: 1.0625rem;
+}
+
+.kit-card-prompt p {
+  margin: 0 0 8px;
+}
+
+.kit-card-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@container (min-width: 720px) {
+  .kit-card-body-aside {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.kit-card-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kit-card-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kit-card-aside {
+  min-width: 0;
+}
+
+.kit-feedback {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.kit-feedback-correct {
+  color: var(--green);
+}
+
+.kit-feedback-wrong {
+  color: var(--red);
+}
+
+/* ---------- Kit: Stage ---------- */
+
+.kit-stage {
+  position: relative;
+}
+
+/* Tracked by drei <View>: must never carry a CSS transform. Transparent: the canvas draws over it. */
+.kit-stage-view {
+  width: 100%;
+  border-radius: 12px;
+  background: transparent;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.kit-stage-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Visually hidden until focused (keyboard access to 3D handles). */
+.kit-handle-key {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+}
+
+.kit-handle-key:focus-visible,
+.kit-handle-key:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--blue);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+/* ---------- Kit: SliderInput ---------- */
+
+.kit-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kit-slider-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9375rem;
+}
+
+.kit-slider-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.kit-slider input[type='range'] {
+  width: 100%;
+  accent-color: var(--blue);
+  min-height: 28px;
+}
+
+/* ---------- Kit: Tex and CodeEditor ---------- */
+
+.kit-tex-block {
+  margin: 8px 0;
+  overflow-x: auto;
+}
+
+.kit-code {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.kit-code .cm-editor {
+  height: 100%;
+  min-height: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-card {
+    transition: none;
+  }
+}
